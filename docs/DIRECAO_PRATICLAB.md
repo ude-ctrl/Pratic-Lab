@@ -36,3 +36,5 @@ Seguir o [protocolo de desenvolvimento](PROTOCOLO_DE_DESENVOLVIMENTO.md). Antes 
 [Ensaio de engenharia · Como associar a palhetada à nota da pista](DIAGNOSTICO_PALHETADA.md)
 
 [Captura de guitarra · Evidências de bancada e limites do reconhecimento](CAPTURA_GUITARRA.md)
+
+[Central de diagnóstico · Calibração e ensaio com a guitarra](CENTRAL_DIAGNOSTICO.md)

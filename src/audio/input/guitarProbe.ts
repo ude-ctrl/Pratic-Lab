@@ -10,6 +10,7 @@ export type ProbeSettings = Readonly<{
 export type Reading = Readonly<{
   block: Block;
   level: number;
+  cents: number | null;
   status:
     | Estimate['kind']
     | 'quiet'
@@ -69,11 +70,12 @@ export function createGuitarProbe({ generation, rate, gate }: ProbeSettings) {
       state: Block['state'],
       status: Reading['status'],
       confirmedMidi: number | null = null,
+      cents: number | null = null,
     ) {
       if (state !== 'active') reset();
       if (state === 'unreliable') quietFrames = releaseFrames;
       const block = { generation, start, end, state, confirmedMidi };
-      return { block, status, level, attack: observe(block) };
+      return { block, status, level, cents, attack: observe(block) };
     }
     if (gap) return report('unreliable', 'gap');
     let sum = 0,
@@ -106,7 +108,7 @@ export function createGuitarProbe({ generation, rate, gate }: ProbeSettings) {
     streak = result.midi === candidate ? streak + 1 : 1;
     candidate = result.midi;
     return streak >= 3
-      ? report('active', 'pitch', candidate)
+      ? report('active', 'pitch', candidate, result.cents)
       : report('active', 'confirming');
   }
   return { hop, read };

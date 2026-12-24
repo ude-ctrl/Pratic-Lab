@@ -23,7 +23,12 @@ export async function connectProbe(source: AudioNode, options: ProbeOptions) {
     throw new RangeError('Canal inválido');
   const context = source.context;
   const rate = context.sampleRate;
-  const { hop, read } = createGuitarProbe({ generation, rate, gate });
+  let probe = createGuitarProbe({ generation, rate, gate });
+  const hop = probe.hop;
+  // A threshold change starts a fresh detection window without reopening the device.
+  function setGate(value: number) {
+    if (!stopped) probe = createGuitarProbe({ generation, rate, gate: value });
+  }
   let module = modules.get(context);
   if (!module) {
     module = context.audioWorklet.addModule(workletUrl).catch((error) => {
@@ -75,7 +80,7 @@ export async function connectProbe(source: AudioNode, options: ProbeOptions) {
     if (context.state !== 'running') return fail('clock');
     if (context.currentTime * rate - data.start - hop > rate * 0.15)
       return fail('backlog');
-    const reading = read(data.start, data.pcm);
+    const reading = probe.read(data.start, data.pcm);
     if (reading) onReading(reading);
   };
   try {
@@ -87,5 +92,5 @@ export async function connectProbe(source: AudioNode, options: ProbeOptions) {
     stop();
     throw error;
   }
-  return stop;
+  return Object.assign(stop, { setGate });
 }

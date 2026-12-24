@@ -29,7 +29,7 @@ export async function openInstrument(
   });
 
   let closed = false;
-  let disconnect: (() => void) | undefined;
+  let disconnect: Awaited<ReturnType<typeof connectProbe>> | undefined;
   const track = stream.getAudioTracks()[0];
   function stop() {
     if (closed) return;
@@ -72,6 +72,7 @@ export async function openInstrument(
     }
     return {
       stop,
+      setGate: disconnect.setGate,
       clockRate: context.sampleRate,
       inputRate: info.sampleRate,
       channels: info.channelCount,

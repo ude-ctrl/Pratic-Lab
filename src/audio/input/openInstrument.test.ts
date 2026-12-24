@@ -26,7 +26,7 @@ function setup(
     sampleRate: 48000,
     createMediaStreamSource: vi.fn(() => ({})),
   } as unknown as AudioContext;
-  const disconnect = vi.fn();
+  const disconnect = Object.assign(vi.fn(), { setGate: vi.fn() });
   vi.mocked(connectProbe).mockResolvedValue(disconnect);
   const options: ProbeOptions = {
     generation: 2,

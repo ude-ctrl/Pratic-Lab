@@ -1,6 +1,8 @@
-# Meu SiteGuitaLao
+# PraticLab
 
-Nome técnico provisório de uma plataforma web para estudo e prática de guitarra.
+Plataforma de estudo e prática para quem quer **aprender a tocar, evoluir musicalmente e se divertir com a guitarra**.
+
+A [diretriz de produto e engenharia](docs/DIRECAO_PRATICLAB.md) orienta o trabalho dos agentes e a investigação do reconhecimento de notas.
 
 ## Proposta
 
@@ -70,4 +72,4 @@ npm run build
 
 ## Publicação
 
-Em Settings → Pages, selecione GitHub Actions como fonte. O workflow de publicação valida e publica a branch `main`. Caminho público configurado: `/guitalao-web/`.
+O workflow do GitHub Pages publica a partir da branch `main`. Antes da próxima publicação, conferir a URL de destino e o caminho `/guitalao-web/` ainda configurado no Vite.

@@ -32,3 +32,5 @@ Na bancada física, conferir 30 segundos de silêncio, três voltas de guia sem 
 ## Continuidade
 
 Seguir o [protocolo de desenvolvimento](PROTOCOLO_DE_DESENVOLVIMENTO.md). Antes de uma publicação, revisar o nome provisório na interface e o caminho do Vite, conferir a navegação em computador e celular e validar a saída de áudio separadamente da entrada. Esta decisão registra a direção do trabalho e preserva a aplicação existente.
+
+[Ensaio de engenharia · Como associar a palhetada à nota da pista](DIAGNOSTICO_PALHETADA.md)

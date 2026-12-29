@@ -14,6 +14,7 @@ Definir uma fundação leve, previsível e modular para o MVP, evitando dependê
 - variáveis CSS para tokens;
 - Vitest;
 - Testing Library;
+- Playwright (somente validação em navegador do pacote compilado, sem dependência de produção);
 - ESLint;
 - Prettier;
 - GitHub Actions;

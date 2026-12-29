@@ -2,7 +2,7 @@
 
 ## Estado
 
-Primeiro bloco implementado para revisão: notas, intervalos e grafia enarmônica. A F2 completa ainda exige formação de acordes, escalas, campo harmônico e afinações. A lição e o áudio homologados na F1 permanecem preservados.
+Primeiro bloco implementado para revisão: notas, intervalos e grafia enarmônica. A F2 completa ainda exige formação de acordes, escalas, campo harmônico e afinações. A lição e o áudio da F1 permanecem preservados; a homologação integral da fase continua pendente conforme F1_INTERVALOS.md.
 
 ## Convenções deste bloco
 

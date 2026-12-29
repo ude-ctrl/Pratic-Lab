@@ -6,21 +6,23 @@ import {
   Routes,
   useLocation,
 } from 'react-router-dom';
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { StudyPage } from '../pages/StudyPage';
 import { PracticePage } from '../pages/PracticePage';
 import styles from './App.module.css';
 
+const Diagnostics = lazy(() => import('../features/diagnostics/Diagnostics'));
 function Shell() {
   const { pathname, search } = useLocation();
   const main = useRef<HTMLElement>(null);
   const previousPath = useRef(pathname);
-  const practice = pathname === '/praticar';
+  const diagnosis = pathname === '/praticar/diagnostico';
+  const practice = diagnosis || pathname === '/praticar';
   useEffect(() => {
-    document.title = `${practice ? 'Praticar' : 'Estudo'} | Meu SiteGuitaLao`;
+    document.title = `${diagnosis ? 'Diagnóstico de áudio' : practice ? 'Praticar' : 'Estudo'} | PraticLab`;
     if (previousPath.current !== pathname) main.current?.focus();
     previousPath.current = pathname;
-  }, [pathname, practice]);
+  }, [pathname, practice, diagnosis]);
   return (
     <div className={`${styles.shell} ${practice ? styles.practice : ''}`}>
       <a
@@ -34,7 +36,7 @@ function Shell() {
         Pular para o conteúdo
       </a>
       <header className={styles.header}>
-        <span className={styles.brand}>Meu SiteGuitaLao</span>
+        <span className={styles.brand}>PraticLab</span>
         <nav aria-label="Modo de navegação" className={styles.modes}>
           {[
             ['/estudo', 'Estudo'],
@@ -55,7 +57,9 @@ function Shell() {
       <main id="conteudo" ref={main} tabIndex={-1} className={styles.main}>
         <Outlet />
       </main>
-      <footer className={styles.footer}>Intervalos na guitarra · F1</footer>
+      <footer className={styles.footer}>
+        PraticLab · Estudo e prática de guitarra
+      </footer>
     </div>
   );
 }
@@ -66,6 +70,14 @@ export function App() {
         <Route index element={<Navigate to="/estudo" replace />} />
         <Route path="estudo" element={<StudyPage />} />
         <Route path="praticar" element={<PracticePage />} />
+        <Route
+          path="praticar/diagnostico"
+          element={
+            <Suspense fallback={<p>Carregando diagnóstico…</p>}>
+              <Diagnostics />
+            </Suspense>
+          }
+        />
         <Route path="*" element={<Navigate to="/estudo" replace />} />
       </Route>
     </Routes>
